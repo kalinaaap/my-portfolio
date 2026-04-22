@@ -235,3 +235,39 @@ nav {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
+/* Hide ASCII on mobile, show mobile title */
+@media (max-width: 600px) {
+  .ascii-art {
+    display: none;
+  }
+  .mobile-title {
+    display: block;
+  }
+}
+
+/* Hide mobile title on desktop */
+@media (min-width: 601px) {
+  .mobile-title {
+    display: none;
+  }
+}
+
+/* Hide hamburger on desktop */
+@media (min-width: 601px) {
+  .hamburger-btn {
+    display: none !important;
+  }
+}
+
+/* Collapse nav links on mobile when menu closed */
+@media (max-width: 600px) {
+  .nav-links {
+    display: none !important;
+  }
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px !important;
+    margin-top: 12px;
+  }
+}
