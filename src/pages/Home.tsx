@@ -32,24 +32,20 @@ const Home: React.FC = () => {
       }
       lastTime = timestamp;
 
-      const textColor  = getColor('--text');
+      const textColor   = getColor('--text');
       const accentColor = getColor('--text-yellow');
-      const bgColor    = getColor('--bg');
+      const bgColor     = getColor('--bg');
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // background
       ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // move snake
       dir = { ...nextDir };
       const head = {
         x: (snake[0].x + dir.x + COLS) % COLS,
         y: (snake[0].y + dir.y + ROWS) % ROWS,
       };
 
-      // check self collision
       const hitSelf = snake.some(s => s.x === head.x && s.y === head.y);
       if (hitSelf) {
         snake = [{ x: 20, y: 12 }];
@@ -67,7 +63,6 @@ const Home: React.FC = () => {
         }
       }
 
-      // draw snake
       ctx.font = `${CELL}px "Press Start 2P", monospace`;
       ctx.fillStyle = textColor;
       snake.forEach((seg, i) => {
@@ -75,21 +70,16 @@ const Home: React.FC = () => {
         ctx.fillText('█', seg.x * CELL, seg.y * CELL + CELL);
       });
 
-      // draw food
       ctx.globalAlpha = 0.9;
       ctx.fillStyle = accentColor;
       ctx.fillText('★', food.x * CELL, food.y * CELL + CELL);
-
       ctx.globalAlpha = 1;
+
       animFrame = requestAnimationFrame(draw);
     };
 
-    // auto pilot AI
     const autoMove = () => {
       const head = snake[0];
-      const dx = food.x - head.x;
-      const dy = food.y - head.y;
-
       const options = [
         { x: 1,  y: 0  },
         { x: -1, y: 0  },
@@ -97,7 +87,6 @@ const Home: React.FC = () => {
         { x: 0,  y: -1 },
       ];
 
-      // filter out reversals and self-collisions
       const safe = options.filter(d => {
         if (d.x === -dir.x && d.y === -dir.y) return false;
         const nx = (head.x + d.x + COLS) % COLS;
@@ -107,7 +96,6 @@ const Home: React.FC = () => {
 
       if (safe.length === 0) return;
 
-      // pick direction closest to food
       safe.sort((a, b) => {
         const da = Math.abs(food.x - (head.x + a.x)) + Math.abs(food.y - (head.y + a.y));
         const db = Math.abs(food.x - (head.x + b.x)) + Math.abs(food.y - (head.y + b.y));
@@ -129,7 +117,7 @@ const Home: React.FC = () => {
   return (
     <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
 
-      {/* Snake canvas in background */}
+      {/* Snake canvas background */}
       <canvas
         ref={canvasRef}
         width={COLS * CELL}
@@ -145,12 +133,13 @@ const Home: React.FC = () => {
         }}
       />
 
-      {/* Foreground content */}
+      {/* Foreground */}
       <div
         className="page-container"
         style={{ position: 'relative', zIndex: 1, textAlign: 'center', paddingTop: '80px' }}
       >
-        <div style={{ marginBottom: '40px' }}>
+        {/* ASCII art — hidden on mobile */}
+        <div className="ascii-art" style={{ marginBottom: '40px', overflowX: 'auto' }}>
           <pre style={{ color: 'var(--text)', fontSize: '10px', lineHeight: '1.4' }}>
 {`
  ██████╗  ██████╗ ██████╗ ████████╗███████╗ ██████╗ ██╗     ██╗ ██████╗ 
@@ -161,6 +150,14 @@ const Home: React.FC = () => {
  ╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝      ╚═════╝ ╚══════╝╚═╝ ╚═════╝ 
 `}
           </pre>
+        </div>
+
+        {/* Mobile title — shown only on mobile */}
+        <div className="mobile-title" style={{ marginBottom: '30px' }}>
+          <h1 style={{ fontSize: '16px', letterSpacing: '2px' }}>PORTFOLIO</h1>
+          <p style={{ color: 'var(--text-accent)', fontSize: '9px', marginTop: '8px' }}>
+            KALINA PETKOVSKA
+          </p>
         </div>
 
         <p style={{ color: 'var(--text-yellow)', marginBottom: '10px' }}>
