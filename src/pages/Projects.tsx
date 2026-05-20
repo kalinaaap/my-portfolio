@@ -15,7 +15,7 @@ const Projects: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const GITHUB_USERNAME = 'kalinapet'; 
+  const GITHUB_USERNAME = 'kalinaaap'; 
 
   useEffect(() => {
     fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12`)
