@@ -4,7 +4,7 @@ const Contact: React.FC = () => {
   const contacts = [
     { label: 'EMAIL',    value: 'kalina.petkovska01@gmail.com', href: 'mailto:kalina.petkovska01@gmail.com' },
     { label: 'LINKEDIN', value: 'linkedin.com/in/kalina-p',     href: 'https://www.linkedin.com/in/kalina-p-4354b9270/' },
-    { label: 'GITHUB',   value: 'github.com/kalinapet',         href: 'https://github.com/kalinapet' },
+    { label: 'GITHUB',   value: 'github.com/kalinaaap',         href: 'https://github.com/kalinaaap' },
   ];
 
   return (
